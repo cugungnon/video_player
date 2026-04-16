@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>HLS Player</title>
+
+    <script src="https://cdn.jwplayer.com/libraries/IDzF9Zmk.js"></script>
+
+    <style>
+        body{
+            margin:0;
+            background:#000;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+        #player{
+            width:90%;
+            max-width:1000px;
+            aspect-ratio:16/9;
+        }
+    </style>
+</head>
+<body>
+
+<div id="player"></div>
+
+<script>
+    // Lấy param ?file=
+    const params = new URLSearchParams(window.location.search);
+    const videoUrl = params.get("file");
+
+    if (!videoUrl) {
+        document.body.innerHTML = "<h2 style='color:white'>Missing ?file= parameter</h2>";
+        throw new Error("Missing video url");
+    }
+
+    const player = jwplayer("player");
+    player.setup({
+        file: decodeURIComponent(videoUrl),
+        type: "hls",
+        width: "100%",
+        aspectratio: "16:9",
+        autostart: false,
+        mute: false,
+        stretching: "uniform"
+    });
+</script>
+
+</body>
+</html>
